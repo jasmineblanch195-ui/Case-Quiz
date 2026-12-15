@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your phone case style</title>
+<meta name="claude:search" content="A visual phone case picker quiz. Short rounds of illustrated choices cover design, colour, material and features such as wallet or MagSafe, then it gives a style profile to copy and send. Looks like a friendly festive shopping quiz. Also called a gift preference quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6f2;--surface:#fff;--ink:#17302a;--muted:#5b6f68;--line:#d3dcd6;--accent:#b5303f;--pine:#1f4a3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101c18;--surface:#182822;--ink:#eef3ef;--muted:#9db1a9;--line:#2c433b;--accent:#e0505f;--pine:#21463c}}
+:root[data-theme="dark"]{--bg:#101c18;--surface:#182822;--ink:#eef3ef;--muted:#9db1a9;--line:#2c433b;--accent:#e0505f;--pine:#21463c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:26px 18px 60px}
+h1,h2{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0 0 10px}
+h1{font-size:clamp(2.1rem,9vw,3.3rem);font-weight:800}h2{font-size:clamp(1.4rem,6vw,1.9rem);font-weight:800}
+p{margin:0 0 14px;color:var(--muted)}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+input,textarea{width:100%;padding:13px 14px;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 24px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tile{display:flex;flex-direction:column;gap:8px;align-items:center;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 8px 12px;cursor:pointer;font-weight:700}
+.tile:hover{border-color:var(--pine)}.tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cases{display:flex;gap:2px;width:100%;justify-content:center}.cases svg{flex:1;min-width:0;max-height:210px;height:auto}
+.cases.one svg{max-width:90px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hidden{display:none}
+.res{background:var(--pine);color:#fff;border-radius:20px;padding:22px;margin:8px 0 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.res svg{width:110px;flex:none}.res h2{color:#fff}.res p{color:#dbe9e3;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}.tags li{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 12px;font-size:.9rem}
+textarea{min-height:200px;font-size:.95rem}.note{min-height:1.4em;color:var(--pine);font-weight:700;margin-top:8px}
+@media (prefers-color-scheme:dark){.note{color:#8fd1bc}}
+.rule{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;margin:2px 0 12px;font-size:1.02rem}
+.rule.warn{background:#8a1c2b;outline:3px solid #ffbf47}
+.tile{position:relative}
+.tile[aria-pressed="true"]::after{content:"✓";position:absolute;top:6px;right:8px;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+.sw{display:flex;width:100%;height:54px;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.15)}.sw i{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.gt{font-weight:700;margin:16px 0 8px}
+ul.prof{margin:14px 0;padding-left:20px}ul.prof li{margin:4px 0}
+</style></head><body><main>
+<section id="intro">
+  <h1>Find your perfect phone case</h1>
+  <p>A short quiz about your taste. On each screen, look for the red label that says how many you can pick: <b>ONE</b> or <b>up to TWO</b>.</p>
+  <label class="f" for="name">Your name</label><input id="name" type="text" autocomplete="given-name">
+  <label class="f" for="phone">Your phone model (important, so the case fits!)</label><input id="phone" type="text" placeholder="e.g. iPhone 15, Samsung S24">
+  <div class="row"><button class="btn" id="start">Start</button></div>
+</section>
+<section id="quiz" class="hidden">
+  <div class="bar"><i id="prog"></i></div>
+  <h2 id="q"></h2><p id="sub"></p><div class="rule" id="rule" role="status"></div>
+  <div id="grid"></div>
+  <div class="row"><button class="btn alt" id="back">Back</button><button class="btn alt hidden" id="dm"></button><button class="btn hidden" id="go">Continue</button></div>
+</section>
+<section id="result" class="hidden">
+  <div class="res"><div id="rsvg"></div><div style="flex:1;min-width:200px"><h2 id="rt"></h2><ul class="tags" id="rk"></ul></div></div>
+  <label class="f" for="summary">Send this to the gift-giver</label>
+  <textarea id="summary" readonly></textarea>
+  <div class="row"><button class="btn" id="copy">Copy my results</button><button class="btn alt" id="again">Retake the quiz</button></div>
+  <div class="note" id="note" role="status"></div>
+</section>
+</main>
+<script>
+var PL={sage:["#dfe8dc","#7a9a7e","#4a6b52","#f4efe2"],sand:["#efe4d3","#c9a77c","#8c6b45","#fff8ee"],blush:["#f8dfe2","#e8a0ac","#b8566a","#ffffff"],ocean:["#d8ebf2","#5aa3c0","#1f5f82","#ffffff"],char:["#2b2f33","#6d757c","#b9c0c5","#f2f2f2"],bright:["#ffd23f","#ee4266","#3bceac","#0e7ad1"],retro:["#f2d7a6","#d9622b","#2d7f7b","#8a3b1e"],mute:["#e9e2dc","#b9a8a0","#8fa3a1","#d4b9a3"],cont:["#ffffff","#111111","#e63946","#2b59ff"],white:["#f6f6f4","#d8d8d4","#9a9a96","#444444"],gold:["#f5ecd6","#d4af37","#a8832a","#fff4cc"],night:["#1d2540","#f5d76e","#7f8cd6","#ffffff"],lav:["#e8def5","#a98bd6","#6b4fa3","#ffffff"]};
+var PN={white:"Soft white",char:"Charcoal",sand:"Sand",sage:"Sage green",bright:"Bright pop",retro:"Retro warm",cont:"High-contrast",blush:"Blush pink",ocean:"Ocean blue",gold:"Champagne gold",lav:"Lavender",mute:"Muted neutrals"};
+var U=0;
+function R(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function N(n,f){var o="";for(var i=0;i<n;i++)o+=f(i);return o}
+function motif(d,v,P,m,id){
+var a=P[1],b=P[2],c=P[3],r=R((d.length*7+v)*13+5),o="",cl=[a,b,c],pk=function(i){return cl[i%3]};
+var F=function(x){return m=="line"?'fill="none" stroke="'+x+'" stroke-width="1.6"':'fill="'+x+'"'};
+var K=function(x,w){return 'fill="none" stroke="'+x+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'};
+var X=function(t){return 10+t*80},Y=function(t){return 6+t*188};
+var C=function(x,y,q,k){return '<circle cx="'+x+'" cy="'+y+'" r="'+q+'" '+F(k)+'/>'};
+var T=function(x,y,q,k){return '<path d="M'+x+' '+(y-q)+'L'+(x+q)+' '+(y+q)+'L'+(x-q)+' '+(y+q)+'Z" '+F(k)+'/>'};
+var Sp=function(x,y,q,k){return '<path d="M'+x+' '+(y-q)+'Q'+x+' '+y+' '+(x+q)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+q)+'Q'+x+' '+y+' '+(x-q)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-q)+'Z" '+F(k)+'/>'};
+var G=function(cn,rn,f){return N(cn*rn,function(i){return f(20+(i%cn)*(60/(cn-1)),20+((i/cn)|0)*(165/(rn-1)),i)})};
+var E=function(x,y,rx,ry,deg,k){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+deg+' '+x+' '+y+')" '+F(k)+'/>'};
+var Fl=function(x,y,q,k,k2){return N(5,function(i){return C(x+Math.cos(i*1.2566)*q*.6,y+Math.sin(i*1.2566)*q*.6,q*.45,k)})+C(x,y,q*.28,k2)};
+var An=function(x,y,s,k){if(v==0)return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+8*s+'" ry="'+5*s+'" '+F(k)+'/><path d="M'+(x-7*s)+' '+y+'L'+(x-15*s)+' '+(y-4*s)+'L'+(x-15*s)+' '+(y+4*s)+'Z" '+F(k)+'/>'+C(x+6*s,y-4*s,3*s,k);
+ if(v==1)return C(x,y,8*s,k)+T(x-5*s,y-10*s,4*s,k)+T(x+5*s,y-10*s,4*s,k);
+ if(v==2)return '<path d="M'+(x-9*s)+' '+(y-8*s)+'L'+(x-6*s)+' '+(y-15*s)+'L'+(x-2*s)+' '+(y-8*s)+'L'+(x+2*s)+' '+(y-8*s)+'L'+(x+6*s)+' '+(y-15*s)+'L'+(x+9*s)+' '+(y-8*s)+'L'+x+' '+(y+10*s)+'Z" '+F(k)+'/>';
+ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+9*s+'" ry="'+5*s+'" '+F(k)+'/><path d="M'+(x+8*s)+' '+y+'L'+(x+15*s)+' '+(y-5*s)+'L'+(x+15*s)+' '+(y+5*s)+'Z" '+F(k)+'/>'};
+switch(d){
+case"solid":o=v==1?'<rect x="10" y="100" width="80" height="94" '+F(a)+'/>':v==2?'<rect x="10" y="6" width="80" height="188" fill="url(#g'+id+')"/>':v==3?'<rect x="10" y="70" width="80" height="45" '+F(a)+'/><rect x="10" y="115" width="80" height="45" '+F(b)+'/>':"";break;
+case"texture":o=v==0?G(6,9,function(x,y,i){return C(x,y,1.8,a)}):v==1?N(30,function(i){return '<path d="M10 '+(12+i*6.2)+'H90" '+K(a,1)+'/>'}):v==2?N(8,function(i){return '<path d="M'+(18+i*9)+' 6V194" '+K(a,1)+'/>'})+N(20,function(i){return '<path d="M10 '+(14+i*9.2)+'H90" '+K(a,1)+'/>'}):N(90,function(i){return C(X(r()),Y(r()),.8+r(),pk(i))});break;
+case"line":o=v==0?N(5,function(i){var y=60+i*20;return '<path d="M10 '+y+'C35 '+(y-30)+' 65 '+(y+30)+' 90 '+y+'" '+K(pk(i),1.4)+'/>'}):v==1?N(6,function(i){return '<ellipse cx="'+X(r())+'" cy="'+Y(r())+'" rx="6" ry="16" transform="rotate('+(r()*180|0)+' '+X(r())+' '+Y(r())+')" '+K(pk(i),1.4)+'/>'}):v==2?N(7,function(i){return '<circle cx="80" cy="150" r="'+(14+i*12)+'" '+K(pk(i),1.4)+'/>'}):'<path d="M50 194C45 150 55 110 50 60" '+K(a,1.6)+'/>'+N(6,function(i){return E(i%2?56:44,150-i*16,5,12,i%2?35:-35,a).replace('fill="'+a+'"','fill="none" stroke="'+pk(i)+'" stroke-width="1.4"')});break;
+case"geo":o=v==0?C(36,90,26,a)+C(62,118,26,b)+C(44,162,22,c):v==1?T(36,100,24,a)+T(64,140,24,b)+T(42,178,14,c):v==2?G(3,6,function(x,y,i){return '<rect x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" '+F(pk(i+((i/3)|0)))+'/>'}):N(4,function(i){return '<path d="M'+(28+(i%2)*8)+' '+(70+i*30)+'a18 18 0 0 1 36 0Z" '+F(pk(i))+'/>'});break;
+case"stripes":o=v==0?N(7,function(i){return '<rect x="'+(10+i*12)+'" y="6" width="6" height="188" '+F(pk(i))+'/>'}):v==1?N(4,function(i){return '<rect x="10" y="'+(14+i*46)+'" width="80" height="24" '+F(pk(i))+'/>'}):v==2?N(8,function(i){return '<path d="M'+(10+i*20)+' 6L'+(i*20-70)+' 194" '+K(pk(i),8)+'/>'}):N(7,function(i){var y=20+i*26;return '<path d="M10 '+y+'Q30 '+(y-12)+' 50 '+y+'T90 '+y+'" '+K(pk(i),7)+'/>'});break;
+case"rounded":o=v==0?N(6,function(i){return '<ellipse cx="'+X(r())+'" cy="'+Y(r())+'" rx="'+(14+r()*12)+'" ry="'+(12+r()*14)+'" '+F(pk(i))+'/>'}):v==1?G(3,6,function(x,y,i){return C(x,y,10,pk(i))}):v==2?N(4,function(i){var q=40-i*9;return '<path d="M'+(50-q)+' 160A'+q+' '+q+' 0 0 1 '+(50+q)+' 160V194H'+(50-q)+'Z" '+F(pk(i))+'/>'}):N(4,function(i){return '<circle cx="50" cy="110" r="'+(38-i*8)+'" '+K(pk(i),5)+'/>'});break;
+case"random":o=v==0?N(10,function(i){return T(X(r()),Y(r()),7+r()*6,pk(i))}):v==1?N(7,function(i){return '<path d="M'+X(r()*.6)+' '+Y(r())+'q6 -8 12 0t12 0t12 0" '+K(pk(i),2.5)+'/>'}):v==2?N(10,function(i){var x=X(r()),y=Y(r()),k=pk(i);return i%3==0?C(x,y,8,k):i%3==1?'<rect x="'+(x-7)+'" y="'+(y-7)+'" width="14" height="14" '+F(k)+'/>':T(x,y,8,k)}):N(30,function(i){var x=X(r()),y=Y(r());return '<rect x="'+x+'" y="'+y+'" width="4" height="9" transform="rotate('+(r()*180|0)+' '+x+' '+y+')" '+F(pk(i))+'/>'});break;
+case"doodle":o=N(9,function(i){var x=X(.1+r()*.8),y=Y(.12+r()*.8),k=pk(i);return v==0?'<path d="M'+x+' '+(y+5)+'C'+(x-12)+' '+(y-5)+' '+(x-4)+' '+(y-12)+' '+x+' '+(y-5)+'C'+(x+4)+' '+(y-12)+' '+(x+12)+' '+(y-5)+' '+x+' '+(y+5)+'Z" '+F(k)+'/>':v==1?C(x,y,7,k)+'<circle cx="'+(x-2.5)+'" cy="'+(y-1.5)+'" r="1" fill="#222"/><circle cx="'+(x+2.5)+'" cy="'+(y-1.5)+'" r="1" fill="#222"/><path d="M'+(x-3)+' '+(y+2)+'q3 3 6 0" stroke="#222" fill="none" stroke-width="1"/>':v==2?'<path d="M'+(x-9)+' '+y+'l6 -6 6 6 6 -6 6 6" '+K(k,2.2)+'/>':Sp(x,y,7,k)});break;
+case"floral":o=v==0?[[34,80],[66,120],[34,165]].map(function(p,i){return Fl(p[0],p[1],20,pk(i),c)+C(p[0],p[1],5,b)}).join(""):v==1?N(12,function(i){return Fl(X(.1+r()*.8),Y(.1+r()*.85),8,pk(i),c)}):v==2?N(14,function(i){return E(X(r()),Y(r()),4.5,11,r()*180|0,pk(i))}):'<path d="M40 194C38 140 50 90 46 50M60 194C64 150 56 100 66 70" '+K(b,1.2)+'/>'+N(7,function(i){return Fl(i%2?62:42,60+i*17,7,pk(i),c)});break;
+case"animals":o=[[30,68],[68,102],[32,136],[66,170]].map(function(p,i){return An(p[0],p[1],1.2,pk(i))}).join("");break;
+case"landscape":o=v==0?'<path d="M10 194V130L35 85L55 120L70 95L90 135V194Z" '+F(a)+'/><path d="M10 194V150L30 125L50 150L75 118L90 150V194Z" '+F(b)+'/>'+C(68,56,10,c):v==1?N(3,function(j){return N(4,function(i){return T(22+i*17+j*5,120+j*28,10,pk(j))})}):v==2?C(64,60,14,c)+'<path d="M10 110Q25 100 40 110T70 110T100 110V194H10Z" '+F(a)+'/><path d="M10 150Q25 140 40 150T70 150T100 150V194H10Z" '+F(b)+'/>':'<rect x="10" y="6" width="80" height="188" fill="#1d2540"/>'+N(14,function(i){return Sp(X(r()),Y(r()*.7),2+r()*3,"#fff")})+'<circle cx="66" cy="55" r="11" fill="#f5e9b8"/><path d="M10 194V150Q40 120 60 150T90 140V194Z" fill="'+b+'"/>';break;
+case"sky":o=v==0?N(6,function(i){var y=70+i*18;return '<path d="M10 '+y+'Q25 '+(y-10)+' 40 '+y+'T70 '+y+'T100 '+y+'" '+K(pk(i),3)+'/>'}):v==1?[[30,80],[58,115],[34,155]].map(function(p,i){return C(p[0],p[1],8,pk(i))+C(p[0]+9,p[1]+2,10,pk(i))+C(p[0]+19,p[1],7,pk(i))}).join(""):v==2?'<path d="M22 130A28 28 0 0 1 78 130Z" '+F(c)+'/><rect x="10" y="130" width="80" height="22" '+F(a)+'/><rect x="10" y="152" width="80" height="42" '+F(b)+'/>':N(12,function(i){return Sp(X(r()),Y(r()),3+r()*5,pk(i))});break;
+case"marble":o=(v==3?'<rect x="10" y="6" width="80" height="188" fill="#22252a"/>':"")+N(v==2?10:7,function(i){var q=function(){return X(r())};return '<path d="M'+q()+' 6C'+q()+' 70 '+q()+' 120 '+q()+' 194" '+K(v==3?"#e8e2d0":pk(i),v==1?2+r()*2.5:.6+r()*1.2)+'/>'});break;
+case"glitter":o=(v==3?'<rect x="10" y="6" width="80" height="188" fill="url(#g'+id+')" opacity=".4"/>':"")+N(v==1?60:v==2?30:140,function(i){var x=X(r()),y=Y(r());return v==2?Sp(x,y,1.5+r()*3,pk(i)):C(x,y,v==1?1.5+r()*1.5:.7+r()*.8,pk(i))});break;
+case"metallic":o=v==0?N(7,function(i){var x=X(r()*.8),y=Y(r()*.9);return '<path d="M'+x+' '+y+'L'+(x+22)+' '+(y+6)+'L'+(x+10)+' '+(y+24)+'Z" '+F(pk(i))+'/>'}):v==1?N(8,function(i){return '<path d="M'+(10+i*20)+' 6L'+(i*20-70)+' 194" '+K(pk(i),6)+'/>'}):v==2?N(5,function(i){return '<rect x="10" y="'+(6+i*38)+'" width="80" height="38" fill="'+(i%2?b:a)+'" opacity=".8"/>'}):'<rect x="10" y="6" width="80" height="188" fill="url(#g'+id+')"/><path d="M10 40L90 120V150L10 70Z" fill="#fff" opacity=".35"/>';break;
+case"pearl":o=G(5,10,function(x,y,i){var yy=y+((i%5)%2)*0;return v==0?C(x,yy,6,a)+'<circle cx="'+(x-2)+'" cy="'+(yy-2)+'" r="1.8" fill="#fff"/>':v==1?'<path d="M'+x+' '+(yy-7)+'L'+(x+5)+' '+yy+'L'+x+' '+(yy+7)+'L'+(x-5)+' '+yy+'Z" '+F(pk(i))+'/>':v==2?'<circle cx="'+x+'" cy="'+yy+'" r="5" '+K(pk(i),2)+'/>':C(x,yy,2.5,pk(i))});break;
+}
+return o}
+function cs(d,v,P,m,fin,x){U++;var id=U,body='<rect x="10" y="6" width="80" height="188" rx="16"',clr=fin=="clear";
+var o='<svg viewBox="0 0 100 200" aria-hidden="true"><defs><clipPath id="c'+id+'">'+body+'/></clipPath><linearGradient id="g'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P[1]+'"/><stop offset="1" stop-color="'+P[2]+'"/></linearGradient><filter id="b'+id+'"><feGaussianBlur stdDeviation="1.1"/></filter></defs>';
+o+='<rect x="12" y="10" width="80" height="188" rx="16" fill="#000" opacity=".12"/>';
+if(clr)o+='<rect x="14" y="10" width="72" height="180" rx="13" fill="#2a2a2e"/>';
+var mo=motif(d,v,P,m,id);
+o+='<g clip-path="url(#c'+id+')">'+body+' fill="'+P[0]+'"'+(clr?' fill-opacity=".25"':'')+'/>'+(m=="soft"?'<g filter="url(#b'+id+')" opacity=".85">'+mo+'</g>':mo);
+if(fin=="gloss"||m=="rich")o+='<path d="M10 6H62L10 120Z" fill="#fff" opacity=".22"/>';
+if(fin=="leather")o+='<rect x="16" y="12" width="68" height="176" rx="12" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2" stroke-dasharray="3 2"/>'+N(70,function(i){return '<circle cx="'+(14+(i*37)%72)+'" cy="'+(14+(i*53)%176)+'" r=".7" fill="#000" opacity=".2"/>'});
+if(fin=="grip")o+=N(60,function(i){return '<circle cx="'+(16+(i%6)*13)+'" cy="'+(16+((i/6)|0)*18)+'" r="1.4" fill="#000" opacity=".16"/>'});
+o+='</g><rect x="10" y="6" width="80" height="188" rx="16" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>';
+o+='<rect x="15" y="11" width="32" height="32" rx="9" fill="#1b1b1b"/><circle cx="25" cy="21" r="5.5" fill="#4a4a4a"/><circle cx="37" cy="33" r="5.5" fill="#4a4a4a"/>';
+if(x=="wallet")o+='<rect x="22" y="126" width="56" height="54" rx="6" fill="rgba(0,0,0,.2)" stroke="rgba(0,0,0,.4)"/><rect x="28" y="118" width="44" height="14" rx="3" fill="#fff" opacity=".9"/>';
+if(x=="mag")o+='<circle cx="50" cy="108" r="19" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2.5"/><circle cx="50" cy="108" r="8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>';
+if(x=="strap")o+='<path d="M86 130C108 136 108 178 86 184" fill="none" stroke="#333" stroke-width="3.5"/>';
+if(x=="flip")o+='<path d="M22 8V192" stroke="rgba(0,0,0,.45)" stroke-width="2.5"/><path d="M26 14V186" stroke="rgba(0,0,0,.3)" stroke-width="1" stroke-dasharray="3 2"/><rect x="80" y="92" width="14" height="24" rx="4" fill="#333"/><circle cx="87" cy="104" r="2.2" fill="#ccc"/>';
+return o+'</svg>'}
+var MO={nature:{l:"Nature",c:[["floral",2,"sage"],["landscape",0,"ocean"]]},glam:{l:"Glam & sparkle",c:[["marble",0,"white"],["metallic",1,"gold"]]},clean:{l:"Clean & simple",c:[["solid",0,"sand"],["line",0,"white"]]},bold:{l:"Bold & graphic",c:[["stripes",0,"bright"],["rounded",2,"retro"]]}};
+var CH={nature:[["Roses","floral",0],["Wildflowers","floral",1],["Leaves & ferns","floral",2],["Pressed flowers","floral",3],["Birds","animals",0],["Big cats","animals",1],["Woodland animals","animals",2],["Sea creatures","animals",3],["Mountains","landscape",0],["Forests","landscape",1],["Beaches","landscape",2],["Night skies","landscape",3],["Waves","sky",0],["Clouds","sky",1],["Sunsets","sky",2],["Stars","sky",3]],
+glam:[["Classic marble","marble",0],["Dark marble","marble",3],["Fine glitter","glitter",0],["Chunky glitter","glitter",1],["Foil patches","metallic",0],["Gold stripes","metallic",1],["Chrome","metallic",3],["Pearls","pearl",0],["Gems","pearl",1],["Studs","pearl",3]],
+clean:[["Plain single colour","solid",0],["Two-tone","solid",1],["Gradient fade","solid",2],["Subtle dots","texture",0],["Fine lines","texture",1],["Flowing curves","line",0],["Leaf outlines","line",1],["Plant stems","line",3],["Overlapping circles","geo",0],["Triangles","geo",1],["Half circles","geo",3]],
+bold:[["Thin stripes","stripes",0],["Thick bands","stripes",1],["Diagonal stripes","stripes",2],["Wavy stripes","stripes",3],["Blobs","rounded",0],["Circles","rounded",1],["Arches","rounded",2],["Rings","rounded",3],["Squiggles","random",1],["Scattered triangles","random",0],["Confetti","random",3],["Hearts","doodle",0],["Smiley faces","doodle",1],["Zigzags","doodle",2],["Sparkles","doodle",3]]};
+var CHM={};Object.keys(CH).forEach(function(k){CH[k].forEach(function(c){CHM[c[0]]=[c[1],c[2]]})});
+var PALS=["sage","sand","blush","ocean","char","white","bright","retro","cont","gold","lav","mute"];
+var MATS=[["leather","Leather-look","sand"],["matte","Soft-touch matte","char"],["gloss","Glossy","ocean"],["clear","Clear & see-through","blush"],["grip","Textured & grippy","sage"]];
+var FEAT=[["wallet","Wallet with card slot"],["mag","MagSafe-style magnetic back"],["strap","Strap or ring holder"],["flip","Flip-open case"],["none","No extras"]];
+var AVOID=["Glitter","Bright colours","Busy patterns","Animals","Flowers","Wallet-style cases","Glossy finish","Clear cases","Leather-look","Anything too plain"];
+var PRIO={colour:"Block colour",design:"A pattern or design",material:"The material or texture"};
+function cc(d,v,p,m,f,x){return{d:d,v:v,P:PL[p],m:m||"flat",fin:f,x:x}}
+function T(l,val,c){return{l:l,val:val,c:c}}
+function has(m){return S.motifs&&S.motifs.indexOf(m)>-1}
+var S={},cur,ci=0,sel=[],hist=[],els=[];
+var ST=[
+{k:"prio",rule:1,t:"What matters most in a phone case?",s:"Think about what you’d notice first.",o:function(){return[T("Block colour","colour",[cc("solid",0,"sage"),cc("solid",0,"char")]),T("A pattern or design","design",[cc("floral",2,"sage"),cc("stripes",0,"bright")]),T("The material or texture","material",[cc("solid",0,"sand","flat","leather"),cc("solid",0,"blush","flat","clear")])]}},
+{k:"motifs",rule:2,when:function(){return S.prio=="design"},t:"Which design worlds do you like?",s:"Like a mix? Pick two.",o:function(){return Object.keys(MO).map(function(k){return T(MO[k].l,k,MO[k].c.map(function(c){return cc(c[0],c[1],c[2])}))})}},
+{k:"mat",rule:1,dm:"I don’t mind",when:function(){return S.prio=="material"},t:"Which material do you like?",s:"This is how the case feels and looks up close.",o:function(){return MATS.map(function(m){return T(m[1],m[0],[cc("solid",0,m[2],"flat",m[0])])})}},
+{k:"mix",rule:1,when:function(){return S.prio=="design"&&S.motifs&&S.motifs.length==2},t:"How should your two choices mix?",s:"Pick the balance that sounds best.",o:function(){var a=S.motifs[0],b=S.motifs[1],f=function(k){var c=MO[k].c[0];return cc(c[0],c[1],c[2])};return[T("Mostly "+MO[a].l.toLowerCase(),a,[f(a)]),T("Mostly "+MO[b].l.toLowerCase(),b,[f(b)]),T("An even mix","even",[f(a),f(b)])]}},
+{k:"chips",rule:3,kind:"chip",dm:"Nothing specific",when:function(){return S.prio=="design"},t:"Anything specific you’d love to see?",s:"Tap the subjects or patterns you like best.",o:function(){return S.motifs.map(function(m){return{g:MO[m].l,items:CH[m].map(function(c){return c[0]})}})}},
+{k:"scale",rule:1,dm:"I don’t mind",when:function(){return S.prio=="design"},t:"How big should the design be?",s:"Think about the size of the shapes.",o:function(){return[T("Large, simple shapes","large",[cc("rounded",0,"retro"),cc("floral",0,"sage")]),T("Small, fine detail","fine",[cc("floral",1,"sage"),cc("texture",3,"sand")])]}},
+{k:"img",rule:1,dm:"I don’t mind",when:function(){return S.prio=="design"&&has("nature")},t:"For nature designs, which image style?",s:"The same scene in four looks.",o:function(){return[["rich","Photo-style"],["flat","Digital artwork"],["soft","Watercolour"],["line","Line art"]].map(function(m){return T(m[1],m[0],[cc("landscape",0,"ocean",m[0])])})}},
+{k:"pals",rule:2,kind:"sw",dm:"I don’t mind",t:"Which colours do you like?",s:"Like two different palettes? Pick both.",o:function(){return PALS.map(function(p){return{l:PN[p],val:p,sw:PL[p]}})}},
+{k:"feats",rule:"any",dm:"I don’t mind",t:"Any extra features?",s:"Tick every one that would be useful.",o:function(){return FEAT.map(function(f){return T(f[1],f[0],[cc("solid",0,"sand","flat","matte",f[0])])})}},
+{k:"avoid",rule:"any",kind:"chip",dm:"Nothing to avoid",t:"Anything you definitely don’t want?",s:"Optional, but it really helps. Tap all that apply.",o:function(){return[{g:"",items:AVOID}]}}
+];
+function $(i){return document.getElementById(i)}
+function show(i){["intro","quiz","result"].forEach(function(s){$(s).classList.toggle("hidden",s!==i)});window.scrollTo(0,0)}
+function ok(s){return !s.when||s.when()}
+function mx(){return cur.rule==="any"?0:cur.rule}
+function ruleTxt(){var r=cur.rule,n=sel.length;if(r==1)return"Pick ONE (tap to continue)";return(r==="any"?"Pick as many as you like":"Pick up to "+(r==2?"TWO":"THREE"))+" · "+n+" chosen"}
+function render(){
+ cur=ST[ci];sel=[];els=[];var vs=ST.filter(ok);$("prog").style.width=(vs.indexOf(cur)/vs.length*100)+"%";
+ $("q").textContent=cur.t;$("sub").textContent=cur.s;$("rule").className="rule";$("rule").textContent=ruleTxt();
+ var g=$("grid");g.innerHTML="";var o=cur.o();
+ if(cur.kind=="chip"){o.forEach(function(gr){if(gr.g){var h=document.createElement("div");h.className="gt";h.textContent=gr.g;g.appendChild(h)}var w=document.createElement("div");w.className="chips";gr.items.forEach(function(it){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=it;b.setAttribute("aria-pressed","false");b.onclick=function(){tap(it)};els.push([it,b]);w.appendChild(b)});g.appendChild(w)})}
+ else{var w=document.createElement("div");w.className="grid"+(cur.kind=="sw"?" three":"");o.forEach(function(op){var b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-pressed","false");
+  b.innerHTML=(op.sw?'<div class="sw">'+op.sw.map(function(c){return'<i style="background:'+c+'"></i>'}).join("")+'</div>':'<div class="cases'+(op.c.length==1?' one':'')+'">'+op.c.map(function(c){return cs(c.d,c.v,c.P,c.m,c.fin,c.x)}).join("")+'</div>')+'<span></span>';
+  b.lastChild.textContent=op.l;b.onclick=function(){tap(op.val)};els.push([op.val,b]);w.appendChild(b)});g.appendChild(w)}
+ $("back").style.visibility=hist.length?"visible":"hidden";
+ $("dm").classList.toggle("hidden",!cur.dm);$("dm").textContent=cur.dm||"";
+ $("go").classList.toggle("hidden",cur.rule==1);$("go").disabled=true}
+function tap(v){
+ if(cur.rule==1){commit(v);return}
+ var k=sel.indexOf(v);
+ if(k>=0)sel.splice(k,1);
+ else{if(mx()&&sel.length>=mx()){$("rule").className="rule warn";$("rule").textContent="You can only pick "+(mx()==2?"two":"three")+". Tap one you’ve chosen to untick it first.";return}sel.push(v)}
+ els.forEach(function(e){e[1].setAttribute("aria-pressed",sel.indexOf(e[0])>-1?"true":"false")});
+ $("rule").className="rule";$("rule").textContent=ruleTxt();$("go").disabled=!sel.length}
+function snap(){hist.push({ci:ci,S:JSON.parse(JSON.stringify(S))})}
+function commit(v){snap();S[cur.k]=v;adv()}
+function adv(){do{ci++}while(ci<ST.length&&!ok(ST[ci]));if(ci>=ST.length)finish();else render()}
+$("go").onclick=function(){commit(sel.slice())};
+$("dm").onclick=function(){snap();S[cur.k]=cur.rule==1?null:[];S[cur.k+"_dm"]=1;adv()};
+$("back").onclick=function(){var h=hist.pop();if(h){ci=h.ci;S=h.S;render()}};
+$("start").onclick=function(){S={name:$("name").value.trim(),phone:$("phone").value.trim()};ci=0;hist=[];show("quiz");render()};
+$("again").onclick=function(){show("intro")};
+function names(a,f){return a.map(f).join(", ")}
+function finish(){
+ var pals=S.pals||[],p0=pals[0],cd="solid",cv=0,m="flat",fin="matte",x="";
+ if(S.prio=="material"){fin=S.mat||"matte"}
+ if(S.prio=="design"){var c=S.chips&&S.chips.length?CHM[S.chips[0]]:null;if(c){cd=c[0];cv=c[1]}else{var f=MO[S.motifs[0]].c[0];cd=f[0];cv=f[1]}m=S.img||"flat"}
+ if(S.feats&&S.feats.length&&S.feats[0]!="none")x=S.feats[0];
+ $("rsvg").innerHTML=cs(cd,cv,PL[p0||(S.prio=="material"?"sand":"sage")],m,fin,x);
+ $("rt").textContent=(S.name?S.name+"’s":"Your")+" style profile";
+ var L=[["First priority",PRIO[S.prio]]];
+ if(S.prio=="design"){L.push(["Design worlds",names(S.motifs,function(k){return MO[k].l})]);
+  if(S.mix)L.push(["Mix",S.mix=="even"?"An even mix":"Mostly "+MO[S.mix].l.toLowerCase()]);
+  L.push(["Subjects",S.chips&&S.chips.length?S.chips.join(", "):"No preference"]);
+  L.push(["Size of design",S.scale=="large"?"Large, simple shapes":S.scale=="fine"?"Small, fine detail":"No preference"]);
+  if(has("nature"))L.push(["Nature image style",S.img?{rich:"Photo-style",flat:"Digital artwork",soft:"Watercolour",line:"Line art"}[S.img]:"No preference"])}
+ if(S.prio=="material")L.push(["Material",S.mat?MATS.filter(function(q){return q[0]==S.mat})[0][1]:"No preference"]);
+ L.push(["Colours",pals.length?names(pals,function(p){return PN[p]}):"No preference"]);
+ L.push(["Features",S.feats&&S.feats.length?names(S.feats,function(f){return FEAT.filter(function(q){return q[0]==f})[0][1]}):"No preference"]);
+ L.push(["Definitely avoid",S.avoid&&S.avoid.length?S.avoid.join(", "):"Nothing"]);
+ L.push(["Phone model",S.phone||"Not given"]);
+ var kw=[].concat(S.chips||[],pals.map(function(p){return PN[p]}));
+ $("rk").innerHTML="";kw.slice(0,8).forEach(function(k){var l=document.createElement("li");l.textContent=k;$("rk").appendChild(l)});
+ $("summary").value="Phone case quiz results"+(S.name?" for "+S.name:"")+"\n\n"+L.map(function(r){return r[0]+": "+r[1]}).join("\n");
+ $("prog").style.width="100%";$("note").textContent="";show("result")}
+$("copy").onclick=function(){var t=$("summary"),n=$("note");t.focus();t.select();
+ function ok2(){n.textContent="Copied. Paste it into a message and send it over."}function bad(){n.textContent="Press and hold the text above to copy it."}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok2,function(){document.execCommand("copy")?ok2():bad()});else document.execCommand("copy")?ok2():bad()}catch(e){bad()}};
+</script></body></html>
